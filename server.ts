@@ -812,6 +812,7 @@ async function startServer() {
     });
   } else {
   registerCChamber(app, 'c1', 'b5_dossier.json');
+  registerCChamber(app, 'c2');
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
