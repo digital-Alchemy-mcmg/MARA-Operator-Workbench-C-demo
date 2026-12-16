@@ -815,6 +815,7 @@ async function startServer() {
   registerCChamber(app, 'c2');
   registerCChamber(app, 'c3');
   registerCChamber(app, 'c4');
+  registerCChamber(app, 'c5');
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
