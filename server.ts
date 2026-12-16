@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import express from 'express';
+import { registerCChamber } from './src/server/cRoutes';
 
 const execFileAsync = promisify(execFile);
 const PORT = 3000;
@@ -810,6 +811,7 @@ async function startServer() {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   } else {
+  registerCChamber(app, 'c1', 'b5_dossier.json');
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },

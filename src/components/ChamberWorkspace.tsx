@@ -22,6 +22,7 @@ import {
 } from '../types/mara';
 import { StatusText } from './StatusText';
 import { FactoryViews } from './chamberViews/FactoryViews';
+import { CChamberPanel } from './chamberViews/CChamberPanel';
 import { MaraViews } from './chamberViews/MaraViews';
 import { ScoutViews } from './chamberViews/ScoutViews';
 import { SecondaryTabViews } from './chamberViews/SecondaryTabViews';
@@ -270,6 +271,7 @@ export function ChamberWorkspace({
                 onAdmitPosting={onAdmitPosting}
               />
             )}
+            {chamberId.startsWith('C') && <CChamberPanel chamber={chamberId} />}
             {def.flow === 'C' && (
               <FactoryViews
                 chamberId={chamberId}
